@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ganpati Web Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
+body{
+ background:#0b0f1a;
+ color:#fff;
+ padding-bottom:120px;
+ user-select:none;
+ -webkit-user-select:none;
+ -ms-user-select:none;
+}
+button{
+ padding:10px 15px;
+ background:#ffcc00;
+ border:none;
+ border-radius:8px;
+ font-weight:bold;
+ margin-top:6px;
+ cursor:pointer;
+}
+input,textarea{
+ width:100%;
+ background:#000;
+ color:#fff;
+ border:1px solid #555;
+ padding:8px;
+ border-radius:6px;
+}
+
+/* SPLASH */
+#splash{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(circle,#1a2a6c,#0b0f1a 70%);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ z-index:9999;
+ animation:fadeOut 1s forwards;
+ animation-delay:4s;
+}
+.logo{
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#ffcc00,#ff9900);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:36px;
+ font-weight:bold;
+ color:#000;
+ box-shadow:0 0 30px rgba(255,204,0,.9);
+}
+#splash p{
+ position:absolute;
+ bottom:20px;
+ color:#ccc;
+}
+
+/* WELCOME */
+#welcome{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.85);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:9000;
+}
+#welcomeBox{
+ background:#111;
+ border:2px solid #ffcc00;
+ border-radius:15px;
+ padding:20px;
+ width:90%;
+ max-width:420px;
+ text-align:center;
+}
+
+/* HEADER */
+header{
+ background:#111;
+ padding:15px;
+ text-align:center;
+ border-bottom:2px solid #ffcc00;
+}
+
+/* BOXES */
+#adminMediaBox,#urlBox{
+ padding:15px;
+}
+#adminMediaBox img,
+#adminMediaBox video,
+#urlBox iframe{
+ width:100%;
+ border-radius:12px;
+ border:2px solid #333;
+ margin-top:10px;
+}
+
+/* ADMIN */
+#adminPanel{
+ display:none;
+ border:2px dashed #ffcc00;
+ padding:12px;
+ border-radius:10px;
+ margin-top:10px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ width:60px;
+ height:60px;
+ background:#25D366;
+ color:#fff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:28px;
+ text-decoration:none;
+ box-shadow:0 0 20px rgba(37,211,102,.8);
+}
+
+@keyframes fadeOut{
+ to{opacity:0;visibility:hidden}
+}
+</style>
+</head>
+
+<body
+oncontextmenu="return false"
+onselectstart="return false"
+ondragstart="return false"
+>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop hidden>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SPLASH -->
+<div id="splash">
+ <div class="logo">GWS</div>
+ <h2>Ganpati Web Solutions</h2>
+ <p>Developed by Mr Anshu Triwedi</p>
+</div>
+
+<!-- WELCOME -->
+<div id="welcome">
+ <div id="welcomeBox">
+  <h3>Welcome to Ganpati Web Solutions</h3>
+  <p>
+   Beside Anushka Berger Centre<br>
+   Behind Vijaya Garden, Baridih<br>
+   Near Hanuman Mandir
+  </p><br>
+  <a href="https://wa.me/918210422848" style="color:#25D366;font-weight:bold">
+   +91 8210422848
+  </a><br><br>
+  <button onclick="closeWelcome()">Enter</button>
+ </div>
+</div>
+
+<header>
+ <h2>Ganpati Web Solutions</h2>
+</header>
+
+<!-- MEDIA -->
+<div id="adminMediaBox">
+ <h3>📸 Shop Media</h3>
+</div>
+
+<!-- URL VIDEO -->
+<div id="urlBox">
+ <h3>▶ Video Player</h3>
+</div>
+
+<section style="padding:15px">
+ <p>
+  Lamination, Xerox, Colour Xerox, AI Products, Mobiles, Cards,
+  Mobile & Laptop Repairing, Recharge, Money Transfer, Scanning,
+  Project Work, Website & App Development.<br><br>
+  Open Daily: 8:00 AM – 8:00 PM
+ </p>
+
+ <button onclick="adminLogin()">Admin Login</button>
+
+ <div id="adminPanel">
+  <h4>Upload Image / Video</h4>
+  <input type="file" accept="image/*,video/*" onchange="uploadMedia(event)"><br><br>
+
+  <h4>Paste YouTube / Video URL</h4>
+  <input id="urlInput" placeholder="YouTube link with start/end">
+  <button onclick="displayVideo()">Enter</button>
+ </div>
+</section>
+
+<a class="whatsapp" href="https://wa.me/918210422848">💬</a>
+
+<script>
+let admin=false;
+
+/* ADMIN LOGIN */
+function adminLogin(){
+ let p=prompt("Enter Admin Password");
+ if(p==="Great"){
+  admin=true;
+  adminPanel.style.display="block";
+  alert("Admin mode enabled");
+ }
+}
+
+/* UPLOAD MEDIA (LOCAL DISPLAY) */
+function uploadMedia(e){
+ if(!admin) return;
+ let f=e.target.files[0];
+ let url=URL.createObjectURL(f);
+ adminMediaBox.innerHTML="<h3>📸 Shop Media</h3>";
+ if(f.type.startsWith("video")){
+  adminMediaBox.innerHTML+=`<video controls autoplay src="${url}"></video>`;
+ }else{
+  adminMediaBox.innerHTML+=`<img src="${url}">`;
+ }
+}
+
+/* DISPLAY YOUTUBE VIDEO */
+function displayVideo(){
+ if(!admin) return;
+ let u=document.getElementById("urlInput").value.trim();
+ if(!u) return;
+
+ let embed=u;
+
+ if(u.includes("youtube.com/watch")){
+  let id=u.split("v=")[1].split("&")[0];
+  let start=u.match(/start=(\d+)/);
+  let end=u.match(/end=(\d+)/);
+  embed=`https://www.youtube.com/embed/${id}?autoplay=1`;
+  if(start) embed+=`&start=${start[1]}`;
+  if(end) embed+=`&end=${end[1]}`;
+ }
+
+ urlBox.innerHTML=`
+  <h3>▶ Video Player</h3>
+  <iframe
+   src="${embed}"
+   height="260"
+   allow="autoplay; encrypted-media"
+   allowfullscreen>
+  </iframe>
+ `;
+}
+
+/* WELCOME */
+setTimeout(()=>{
+ document.getElementById("welcome").style.display="flex";
+},4500);
+
+function closeWelcome(){
+ document.getElementById("welcome").style.display="none";
+}
+
+/* STRONG DETERRENCE */
+document.addEventListener("keydown",e=>{
+ if(e.key==="PrintScreen"){
+  alert("Screen capture disabled");
+  e.preventDefault();
+ }
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  document.body.style.filter="blur(15px)";
+ }else{
+  document.body.style.filter="none";
+ }
+});
+</script>
+
+</body>
+</html>
